@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГРАНИТ — Подбор и продажа недвижимости</title>
+  <meta name="description" content="Поможем купить, снять или продать недвижимость. Пройдите короткий квиз — эксперт подберёт варианты под ваш бюджет и задачи." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            accent: { DEFAULT: '#C9A24A', light: '#E4C77A', dark: '#9C7C34' },
+            surface: { DEFAULT: '#0B0B0C', raised: '#141416', card: '#18181B' },
+          },
+          maxWidth: { '8xl': '1440px' },
+          borderRadius: { '4xl': '28px' },
+          keyframes: {
+            'fade-up': {
+              '0%': { opacity: 0, transform: 'translateY(16px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fade-up 0.8s cubic-bezier(0.16,1,0.3,1) both',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-surface text-zinc-100 font-sans antialiased">
+
+  <!-- ===== Header ===== -->
+  <header class="fixed inset-x-0 top-0 z-40 h-[72px] border-b border-white/5 bg-surface/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-full max-w-8xl items-center justify-between px-6 lg:px-10">
+      <a href="#top" class="flex items-baseline gap-2">
+        <span class="text-xl font-extrabold tracking-tight text-white">ГРАНИТ</span>
+        <span class="hidden text-[11px] font-medium tracking-wide text-zinc-500 sm:inline">недвижимость</span>
+      </a>
+
+      <nav class="hidden items-center gap-9 text-sm text-zinc-300 lg:flex">
+        <a href="#uslugi" class="transition-colors hover:text-white">Услуги</a>
+        <a href="#obekty" class="transition-colors hover:text-white">Объекты</a>
+        <a href="#protsess" class="transition-colors hover:text-white">Как мы работаем</a>
+        <a href="#otzyvy" class="transition-colors hover:text-white">Отзывы</a>
+        <a href="#kontakty" class="transition-colors hover:text-white">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+74951234567" class="hidden text-sm text-zinc-300 transition-colors hover:text-white md:inline">
+          +7&nbsp;495&nbsp;123-45-67
+        </a>
+        <a
+          href="#quiz-card"
+          class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-surface transition-transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] sm:inline-block"
+        >
+          Пройти квиз
+        </a>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-zinc-200 lg:hidden"
+        >
+          <i class="ph ph-list text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Mobile menu overlay ===== -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 hidden bg-surface lg:hidden">
+    <div class="mx-auto flex h-full max-w-8xl flex-col px-6 pt-6">
+      <div class="flex h-[60px] items-center justify-between">
+        <span class="text-xl font-extrabold tracking-tight text-white">ГРАНИТ</span>
+        <button
+          id="menu-close"
+          type="button"
+          aria-label="Закрыть меню"
+          onclick="document.getElementById('mobile-menu').classList.add('hidden'); document.getElementById('menu-toggle').setAttribute('aria-expanded','false'); document.body.classList.remove('overflow-hidden');"
+          class="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-zinc-200"
+        >
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <nav class="mt-10 flex flex-col gap-7 text-2xl font-semibold text-zinc-200">
+        <a href="#uslugi">Услуги</a>
+        <a href="#obekty">Объекты</a>
+        <a href="#protsess">Как мы работаем</a>
+        <a href="#otzyvy">Отзывы</a>
+        <a href="#kontakty">Контакты</a>
+      </nav>
+
+      <a
+        href="#quiz-card"
+        class="mt-10 rounded-full bg-accent px-5 py-3.5 text-center text-sm font-semibold text-surface"
+      >
+        Пройти квиз
+      </a>
+
+      <a href="tel:+74951234567" class="mt-6 text-center text-sm text-zinc-400">+7 495 123-45-67</a>
+    </div>
+  </div>
+
+  <!-- ===== Hero ===== -->
+  <main id="top">
+    <section class="relative overflow-hidden pt-[72px]">
+      <div class="ambient-glow pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full lg:right-[8%]"></div>
+
+      <div class="relative mx-auto grid min-h-[calc(100dvh-72px)] max-w-8xl grid-cols-1 items-center gap-14 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-0">
+
+        <!-- copy -->
+        <div class="max-w-2xl motion-safe:animate-fade-up">
+          <h1 class="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl">
+            Недвижимость, которая подходит именно вам
+          </h1>
+          <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-zinc-400">
+            Пройдите короткий квиз, и наш эксперт подберёт варианты под ваш бюджет и задачи в течение дня.
+          </p>
+        </div>
+
+        <!-- quiz card -->
+        <div
+          id="quiz-card"
+          class="motion-safe:animate-fade-up rounded-4xl border border-white/10 bg-surface-card/90 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.5)] sm:p-8"
+          style="animation-delay:120ms"
+        >
+          <div class="mb-6 flex items-center justify-between">
+            <p id="quiz-step-label" class="text-sm text-zinc-400">Шаг 1 из 4</p>
+            <p class="text-sm text-zinc-500">~2 минуты</p>
+          </div>
+
+          <div class="mb-8 h-1 w-full overflow-hidden rounded-full bg-white/10">
+            <div id="quiz-progress" class="h-full rounded-full bg-accent transition-[width] duration-500 ease-out" style="width:25%"></div>
+          </div>
+
+          <form id="quiz-form" novalidate>
+
+            <!-- Step 1: сделка -->
+            <fieldset class="quiz-step">
+              <legend class="mb-5 text-xl font-semibold text-white">Что вы хотите сделать?</legend>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="deal" value="buy" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">Купить</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="deal" value="rent" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">Снять</span>
+                </label>
+                <label class="cursor-pointer col-span-2">
+                  <input type="radio" name="deal" value="sell" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">Продать свою недвижимость</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: тип недвижимости -->
+            <fieldset class="quiz-step hidden">
+              <legend class="mb-5 text-xl font-semibold text-white">Какой тип недвижимости?</legend>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="type" value="flat" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">Квартира</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="type" value="house" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">Дом, коттедж</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="type" value="apart" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">Апартаменты</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="type" value="commercial" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">Коммерция</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 3: бюджет -->
+            <fieldset class="quiz-step hidden">
+              <legend class="mb-5 text-xl font-semibold text-white">Ваш бюджет?</legend>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="budget" value="under10" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">До 10 млн ₽</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="budget" value="10-25" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">10-25 млн ₽</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="budget" value="25-50" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">25-50 млн ₽</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="budget" value="50plus" class="peer sr-only" />
+                  <span class="flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 transition-colors hover:border-white/20 peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:text-white">50+ млн ₽</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Step 4: контакты -->
+            <fieldset class="quiz-step hidden">
+              <legend class="mb-5 text-xl font-semibold text-white">Куда прислать подборку?</legend>
+              <div class="space-y-4">
+                <div>
+                  <label for="name" class="mb-2 block text-sm text-zinc-400">Имя</label>
+                  <input
+                    id="name" name="name" type="text" placeholder="Как к вам обращаться"
+                    class="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white placeholder:text-zinc-600 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+                  />
+                </div>
+                <div>
+                  <label for="phone" class="mb-2 block text-sm text-zinc-400">Телефон</label>
+                  <input
+                    id="phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__"
+                    class="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-white placeholder:text-zinc-600 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30"
+                  />
+                  <p id="phone-error" class="mt-2 hidden text-xs text-rose-400">Проверьте номер телефона</p>
+                  <p class="mt-2 text-xs text-zinc-600">Перезвоним в течение 30 минут в рабочее время</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="mt-8 flex items-center justify-between">
+              <button
+                id="quiz-back" type="button"
+                class="text-sm font-medium text-zinc-400 transition-colors hover:text-white"
+              >
+                Назад
+              </button>
+              <button
+                id="quiz-next" type="submit" disabled
+                class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-surface transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+              >
+                Далее
+              </button>
+            </div>
+          </form>
+
+          <!-- success state -->
+          <div id="quiz-success" class="hidden py-6 text-center">
+            <div class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full bg-accent/15 text-accent">
+              <i class="ph ph-check text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-white">Заявка отправлена</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              <span id="quiz-success-name"></span>Перезвоним в течение 30 минут в рабочее время и пришлём первую подборку вариантов.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== Услуги ===== -->
+    <section id="uslugi" class="relative border-t border-white/5 py-24 lg:py-32">
+      <div class="mx-auto max-w-8xl px-6 lg:px-10">
+        <div class="reveal max-w-2xl">
+          <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Что мы делаем</h2>
+          <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-zinc-400">
+            От первого обращения до получения ключей ведём каждый этап сделки, чтобы вам не пришлось разбираться в рутине.
+          </p>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:grid-rows-2 lg:gap-6">
+          <!-- Подбор и покупка: image card -->
+          <div class="reveal group relative overflow-hidden rounded-4xl border border-white/10 lg:row-span-2">
+            <img
+              src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=1000&q=80&auto=format&fit=crop"
+              alt="Современный дом, который мы помогаем подобрать клиентам"
+              class="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:h-full"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/50 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6">
+              <i class="ph ph-house-line text-2xl text-accent"></i>
+              <h3 class="mt-3 text-xl font-semibold text-white">Подбор и покупка</h3>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+                Находим варианты по вашим критериям и сопровождаем сделку до получения ключей.
+              </p>
+            </div>
+          </div>
+
+          <!-- Продажа объекта -->
+          <div class="reveal rounded-4xl border border-white/10 bg-surface-card p-7 lg:col-span-2" style="transition-delay:80ms">
+            <i class="ph ph-key text-2xl text-accent"></i>
+            <h3 class="mt-3 text-xl font-semibold text-white">Продажа объекта</h3>
+            <p class="mt-2 max-w-[48ch] text-sm leading-relaxed text-zinc-400">
+              Оценим рыночную цену, подготовим объект к показам и найдём покупателя без затягивания сроков.
+            </p>
+          </div>
+
+          <!-- Аренда -->
+          <div class="reveal rounded-4xl border border-white/10 bg-surface-card p-7" style="transition-delay:140ms">
+            <i class="ph ph-buildings text-2xl text-accent"></i>
+            <h3 class="mt-3 text-xl font-semibold text-white">Аренда</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Подберём или сдадим объект в аренду с проверкой арендатора и договором.
+            </p>
+          </div>
+
+          <!-- Юридическое сопровождение: tinted -->
+          <div
+            class="reveal relative overflow-hidden rounded-4xl border border-accent/20 bg-gradient-to-br from-accent/15 via-surface-card to-surface-card p-7"
+            style="transition-delay:200ms"
+          >
+            <i class="ph ph-scales text-2xl text-accent"></i>
+            <h3 class="mt-3 text-xl font-semibold text-white">Юридическое сопровождение</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Проверим документы, историю объекта и обременения перед сделкой.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Объекты ===== -->
+    <section id="obekty" class="relative overflow-hidden border-t border-white/5 py-24 lg:py-32">
+      <div class="mx-auto max-w-8xl px-6 lg:px-10">
+        <div class="reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-xl">
+            <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Избранные объекты</h2>
+            <p class="mt-4 max-w-[52ch] text-base leading-relaxed text-zinc-400">
+              Несколько актуальных предложений из закрытой базы, которая обновляется каждую неделю.
+            </p>
+          </div>
+          <div class="hidden gap-3 sm:flex">
+            <button id="obekty-prev" type="button" aria-label="Предыдущий объект" class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:border-white/30 hover:text-white">
+              <i class="ph ph-caret-left"></i>
+            </button>
+            <button id="obekty-next" type="button" aria-label="Следующий объект" class="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-zinc-300 transition-colors hover:border-white/30 hover:text-white">
+              <i class="ph ph-caret-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="obekty-track"
+          class="reveal mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style="transition-delay:100ms"
+        >
+          <!-- Card 1 -->
+          <article class="group w-[85%] shrink-0 snap-start overflow-hidden rounded-4xl border border-white/10 bg-surface-card sm:w-[60%] lg:w-[32%]">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&h=700&q=80&auto=format&fit=crop" alt="Гостиная в квартире на Патриарших прудах" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              <span class="absolute left-4 top-4 rounded-full bg-surface/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">Купить</span>
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-medium uppercase tracking-wide text-zinc-500">
+                <i class="ph ph-map-pin mr-1 align-[-2px]"></i>Патриаршие пруды, Москва
+              </p>
+              <h3 class="mt-2 text-lg font-semibold text-white">Двухуровневая квартира</h3>
+              <div class="mt-4 flex items-center gap-4 text-sm text-zinc-400">
+                <span><i class="ph ph-ruler mr-1 align-[-2px]"></i>128 м²</span>
+                <span><i class="ph ph-bed mr-1 align-[-2px]"></i>3 спальни</span>
+              </div>
+              <p class="mt-5 text-xl font-bold text-white">58 млн ₽</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="group w-[85%] shrink-0 snap-start overflow-hidden rounded-4xl border border-white/10 bg-surface-card sm:w-[60%] lg:w-[32%]">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=900&h=700&q=80&auto=format&fit=crop" alt="Дом с участком на Новорижском шоссе" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              <span class="absolute left-4 top-4 rounded-full bg-surface/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">Купить</span>
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-medium uppercase tracking-wide text-zinc-500">
+                <i class="ph ph-map-pin mr-1 align-[-2px]"></i>Новорижское шоссе, Подмосковье
+              </p>
+              <h3 class="mt-2 text-lg font-semibold text-white">Дом с участком</h3>
+              <div class="mt-4 flex items-center gap-4 text-sm text-zinc-400">
+                <span><i class="ph ph-ruler mr-1 align-[-2px]"></i>240 м²</span>
+                <span><i class="ph ph-bed mr-1 align-[-2px]"></i>5 спален</span>
+              </div>
+              <p class="mt-5 text-xl font-bold text-white">94 млн ₽</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="group w-[85%] shrink-0 snap-start overflow-hidden rounded-4xl border border-white/10 bg-surface-card sm:w-[60%] lg:w-[32%]">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&h=700&q=80&auto=format&fit=crop" alt="Апартаменты премиум-класса с террасой и видом на город" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              <span class="absolute left-4 top-4 rounded-full bg-surface/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">Аренда</span>
+            </div>
+            <div class="p-6">
+              <p class="text-xs font-medium uppercase tracking-wide text-zinc-500">
+                <i class="ph ph-map-pin mr-1 align-[-2px]"></i>Пресненская наб., Москва-Сити
+              </p>
+              <h3 class="mt-2 text-lg font-semibold text-white">Апартаменты с видом на город</h3>
+              <div class="mt-4 flex items-center gap-4 text-sm text-zinc-400">
+                <span><i class="ph ph-ruler mr-1 align-[-2px]"></i>76 м²</span>
+                <span><i class="ph ph-bed mr-1 align-[-2px]"></i>2 спальни</span>
+              </div>
+              <p class="mt-5 text-xl font-bold text-white">410 000 ₽/мес</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Как мы работаем ===== -->
+    <section id="protsess" class="relative border-t border-white/5 py-24 lg:py-32">
+      <div class="mx-auto max-w-8xl px-6 lg:px-10">
+        <div class="reveal max-w-2xl">
+          <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Как мы работаем</h2>
+          <p class="mt-4 max-w-[58ch] text-base leading-relaxed text-zinc-400">
+            Четыре шага от заявки до сделки, без лишних созвонов и бумажной волокиты.
+          </p>
+        </div>
+
+        <div class="relative mt-16 grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-8">
+          <div class="pointer-events-none absolute inset-x-0 top-6 hidden h-px bg-white/10 lg:block"></div>
+
+          <div class="reveal relative">
+            <div class="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-surface-card text-accent">
+              <i class="ph ph-clipboard-text text-xl"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Оставляете заявку</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Заполняете квиз или звоните напрямую. Фиксируем цели и бюджет за один звонок.
+            </p>
+          </div>
+
+          <div class="reveal relative" style="transition-delay:80ms">
+            <div class="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-surface-card text-accent">
+              <i class="ph ph-magnifying-glass text-xl"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Подбираем варианты</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Формируем список объектов под ваш запрос и присылаем подборку с фото и метражом.
+            </p>
+          </div>
+
+          <div class="reveal relative" style="transition-delay:160ms">
+            <div class="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-surface-card text-accent">
+              <i class="ph ph-door-open text-xl"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Едем на просмотры</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Сопровождаем на каждом просмотре и отмечаем плюсы и риски по каждому объекту.
+            </p>
+          </div>
+
+          <div class="reveal relative" style="transition-delay:240ms">
+            <div class="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-white/10 bg-surface-card text-accent">
+              <i class="ph ph-handshake text-xl"></i>
+            </div>
+            <h3 class="mt-5 text-lg font-semibold text-white">Закрываем сделку</h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              Проверяем документы, ведём переговоры и доводим сделку до регистрации.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Отзывы ===== -->
+    <section id="otzyvy" class="relative border-t border-white/5 py-24 lg:py-32">
+      <div class="mx-auto max-w-8xl px-6 lg:px-10">
+        <div class="reveal max-w-2xl">
+          <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Что говорят клиенты</h2>
+          <p class="mt-4 max-w-[56ch] text-base leading-relaxed text-zinc-400">
+            Реальные истории людей, которые уже купили, продали или сняли недвижимость с нами.
+          </p>
+        </div>
+
+        <div class="reveal mt-14 rounded-4xl border border-white/10 bg-surface-card p-8 sm:p-12" style="transition-delay:80ms">
+          <i class="ph ph-quotes text-4xl text-accent/70"></i>
+          <p class="mt-6 max-w-[42ch] text-2xl font-medium leading-snug text-white sm:text-3xl">
+            Помогли продать дом на 12% дороже первоначальной оценки. Юрист проверил всё до мелочей.
+          </p>
+          <div class="mt-8 flex items-center gap-4">
+            <div class="grid h-12 w-12 place-items-center rounded-full bg-accent/15 text-sm font-semibold text-accent">ДС</div>
+            <div>
+              <p class="text-sm font-semibold text-white">Дмитрий Соснин</p>
+              <p class="text-sm text-zinc-500">Продал дом, Барвиха</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="reveal rounded-4xl border border-white/10 bg-surface-card/60 p-7" style="transition-delay:140ms">
+            <i class="ph ph-quotes text-2xl text-accent/60"></i>
+            <p class="mt-4 text-base leading-relaxed text-zinc-200">
+              Нашли вариант за неделю, хотя я искала три месяца сама. Все просмотры организовали в один день.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-accent/15 text-xs font-semibold text-accent">АК</div>
+              <div>
+                <p class="text-sm font-semibold text-white">Анна Ковалёва</p>
+                <p class="text-xs text-zinc-500">Купила квартиру, Хамовники</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal rounded-4xl border border-white/10 bg-surface-card/60 p-7" style="transition-delay:200ms">
+            <i class="ph ph-quotes text-2xl text-accent/60"></i>
+            <p class="mt-4 text-base leading-relaxed text-zinc-200">
+              Не хотела разбираться в документах для аренды. Гранит сделал всё за меня, от показа до подписания.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-accent/15 text-xs font-semibold text-accent">МЛ</div>
+              <div>
+                <p class="text-sm font-semibold text-white">Марина Лебедева</p>
+                <p class="text-xs text-zinc-500">Арендовала апартаменты, Москва-Сити</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакты ===== -->
+    <section id="kontakty" class="relative border-t border-white/5 py-24 lg:py-32">
+      <div class="mx-auto max-w-8xl px-6 lg:px-10">
+        <div class="reveal grid grid-cols-1 gap-10 rounded-4xl border border-accent/20 bg-gradient-to-br from-accent/10 via-surface-card to-surface-card p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Готовы начать?</h2>
+            <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-zinc-400">
+              Пройдите квиз за 2 минуты, и мы подберём варианты под ваш запрос уже сегодня.
+            </p>
+            <a
+              href="#quiz-card"
+              class="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-surface transition-transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]"
+            >
+              Пройти квиз
+              <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="space-y-5 lg:border-l lg:border-white/10 lg:pl-12">
+            <a href="tel:+74951234567" class="flex items-center gap-3 text-zinc-200 transition-colors hover:text-white">
+              <i class="ph ph-phone text-lg text-accent"></i> +7 495 123-45-67
+            </a>
+            <a href="mailto:hello@granit-realty.ru" class="flex items-center gap-3 text-zinc-200 transition-colors hover:text-white">
+              <i class="ph ph-envelope-simple text-lg text-accent"></i> hello@granit-realty.ru
+            </a>
+            <div class="flex items-center gap-3 text-zinc-200">
+              <i class="ph ph-map-pin text-lg text-accent"></i> Москва, Пресненская наб., 12
+            </div>
+            <div class="flex items-center gap-3 text-zinc-200">
+              <i class="ph ph-clock text-lg text-accent"></i> Пн-Вс, 9:00-21:00
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-white/5 py-10">
+    <div class="mx-auto flex max-w-8xl flex-col items-center gap-6 px-6 text-center sm:flex-row sm:justify-between sm:text-left lg:px-10">
+      <div>
+        <span class="text-lg font-extrabold tracking-tight text-white">ГРАНИТ</span>
+        <span class="ml-2 text-xs text-zinc-500">недвижимость</span>
+      </div>
+
+      <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-zinc-400">
+        <a href="#uslugi" class="transition-colors hover:text-white">Услуги</a>
+        <a href="#obekty" class="transition-colors hover:text-white">Объекты</a>
+        <a href="#protsess" class="transition-colors hover:text-white">Как мы работаем</a>
+        <a href="#otzyvy" class="transition-colors hover:text-white">Отзывы</a>
+        <a href="#" class="transition-colors hover:text-white">Политика конфиденциальности</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#" aria-label="Telegram" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:border-white/30 hover:text-white">
+          <i class="ph ph-telegram-logo"></i>
+        </a>
+        <a href="#" aria-label="WhatsApp" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-zinc-400 transition-colors hover:border-white/30 hover:text-white">
+          <i class="ph ph-whatsapp-logo"></i>
+        </a>
+      </div>
+    </div>
+    <p class="mt-8 text-center text-xs text-zinc-600">© 2026 ГРАНИТ. Все права защищены.</p>
+  </footer>
+
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/reveal.js"></script>
+</body>
+</html>
